@@ -91,3 +91,17 @@ Baseline note: [2026-10-07-graphistry-investigation-harnesses.md](2026-10-07-gra
 - graphistry-skills: v0.5.2 (2026-07-26), last commit 2026-11-12 (unchanged). louie-py: v0.9.0 (2026-07-26), last commit 2026-10-22 (unchanged). graphistry-mcp: unchanged. Newest org repo by creation: zed-sample-data (created 2025-11-21, pushed 2026-11-23).
 - Graphistry blog: no new post found; https://louie.ai/ returns 200. @graphistry and @louie_ai: no posts since Nov 16.
 - X, @lmeyerov Nov 18–24: Nov 23 GFQL post ("embeddable open source graph query language for agents+analytics"; +3 OSS contributors that weekend; PRs to be released that week) https://x.com/lmeyerov/status/2124889688003760564 ; Nov 23 post on what it means for a database to be optimized for agents, from learnings with GFQL and @louie_ai ("compute tier is often all you need") https://x.com/lmeyerov/status/2124735752055771178 ; Nov 19 post sharing an AI-safety piece on LLM inference providers and zero data retention https://x.com/lmeyerov/status/2123458100770517284 ; Nov 18 post seeking collaborators on AI cybersecurity evals https://x.com/lmeyerov/status/2123190391113740503.
+
+## Entry 2026-12-01 (weekly sweep, ~10:30am CT)
+
+### 1. X bookmarks, folder "Keep an eye on this"
+- Folder read 2026-12-01 returned 20 posts; newest id 2124890020263727264 (Nov 23). Change since 2026-11-24: none.
+
+### 2. microsoft/BitNet
+- Checked 2026-12-01 ~10:30am CT. Releases: none. Tags: none. ~42.6k stars, MIT. `main` tip unchanged: `0b341e582afb` ("Add VibeASR.cpp release to News (#596)", 2026-07-27). Change since 2026-11-24: none.
+
+### 3. Graphistry / Louie.ai
+- Graphistry blog, Nov 30 2026: "Open-Weight Cybersecurity Models Pass 50% on BotsBench" https://www.graphistry.com/blog/open-weight-cybersecurity-models-botsbench-50-percent . Five Western open-weight models scored above 50% on the BotsBench CyBT-CTF leaderboard (Splunk BOTS-based, 1–3 days of human investigation tasks; Graphistry runs botsbench.com, and Louie.ai is one of the harnesses benchmarked): Reflection Beam 1.0 68% (tied #7; 501B A23B), Nvidia Nemotron 3.5 Super VL 59% (tied #23; 120B A12B), Thinking Machines Inkling 2 Small 59% (tied #23) and Mini 58% (tied #31), Mistral 4 Large 54% (tied #42). Posts: https://x.com/Graphistry/status/2127798845367025942 (Dec 1) and https://x.com/Graphistry/status/2127545961941704973 (Nov 30). Related earlier roundup (Aug 7 2026): https://www.graphistry.com/blog/botsbench-ai-security-openweight-model-roundup-tldr . Graphistry HF quant: https://huggingface.co/graphistry/GLM-5.3-Flash-W4AFP8 (created 2026-09-11).
+- pygraphistry: PyPI `graphistry` 0.62.2 published 2026-11-22 (changelog dated 2026-11-21: docs for branch flow and AI review-budget skills, GFQL Let/cheatsheet doc fixes, cuDF nullable `keys(n)` fix, Cypher empty property map label/type fixes). No GitHub release object for 0.62.2 (latest GitHub release 0.62.1); latest tag listing not showing it. Changelog https://github.com/graphistry/pygraphistry/blob/master/CHANGELOG.md ; commits through 2026-11-25 are docs only.
+- X, Nov 28: @Graphistry and @lmeyerov post that @zepphicc is adding bigger-than-memory graph queries to GFQL OSS; CPU mode reported faster than Neo4j and DuckDB, GPU mode next https://x.com/Graphistry/status/2126730622609899575 · https://x.com/lmeyerov/status/2126760331708141711
+- louie-py: v0.9.0 (2026-07-26), PyPI `louieai` 0.9.0, no commits since 2026-10-22. graphistry-skills: v0.5.2, last commit 2026-11-12. graphistry-mcp: unchanged. https://louie.ai/ returns 200. @LOUIE_AI: no posts in range.
