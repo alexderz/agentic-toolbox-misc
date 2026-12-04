@@ -38,3 +38,34 @@ Times below are America/Chicago (CST, UTC-6).
 - License: AGPL-3.0.
 - Size/hardware: requires Git, Docker with Docker Compose, and Node.js 20+. Agents run as root inside disposable Docker job containers; the maintainers advise running on a dedicated Docker host/VM. Default ports bind to 127.0.0.1 with no application auth.
 - Release/source: repo public since Jul 20 2026; latest tagged release v1.4.1 (Aug 16 2026).
+
+## Late run (~11:53pm CT)
+
+Two new bookmarks (0 memes). Filed in Cool tech to try (Zero-Cool-Mini) and Moodils (DR Tulu 2).
+
+### Cool tech to try
+
+**Zero-Cool-Mini (Blackfrost AI)**
+- Post: https://x.com/i/status/2128608228909228147 (@Blackfrost_AI, Dec 3 2026, 3:52pm CT) — announces Zero-Cool-Mini, a specialist built on Inkling-2-Mini for authorized cybersecurity work. Link in the post: https://huggingface.co/Blackfrost-Research/Zero-Cool-Mini
+- Hugging Face: https://huggingface.co/Blackfrost-Research/Zero-Cool-Mini (ungated; created Nov 30 2026; last updated Dec 1 2026). Base models: https://huggingface.co/Blackfrost-AI/Inkling-2-Mini-Derisked and https://huggingface.co/thinkingmachines/Inkling-2-Mini
+- Site: https://blackfrostai.com/
+- Benchmark receipts/harness (linked from the model card): https://github.com/Blackfrost-AI/Blackfrost-Benchmarks (public; created Dec 1 2026) and https://github.com/Blackfrost-AI/Blackfrost-Benchmarks/tree/main/models/ZERO-COOL-MINI
+- What: a private-preview release-candidate checkpoint described as a weight-level surgical BF16 specialization of Inkling-2-Mini-Derisked (312 of 1,244 tensors modified; quantization unchanged from upstream). Tuned for authorized cybersecurity work (vulnerability research, secure coding, detection engineering including YARA and Sigma, red-team work under written ROE), plus coding and native `inkling2` tool use. Upstream chat template retained; 262,144-token context (validated at that window on 4× B300). The post and card report 10/10 on Cyber-10 (0 refusals, 0 loops) and 91.67% (11/12) on Secure-Code-12. Training recipe and corpus are not released. Operator release gates on this checkpoint are listed as not yet run.
+- License: Hugging Face tag `other`. The card states the release is subject to the upstream thinkingmachines/Inkling-2-Mini terms; that upstream repo is licensed Apache-2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+- Size/hardware: ~17.6B total parameters / ~5.4B active per token (three-pass loop). Native NVFP4/MXFP8 MoE plus BF16 attention/loop/router. Main shard 19,526,019,168 bytes (~19.5 GB) plus MTP module 635,801,416 bytes (~635.8 MB), ~20.2 GB total. Validated serving: SGLang Cookbook recipe (`lmsysorg/sglang:inkling-2-mini`) on Blackwell B300/GB300, TP=4/EP=4 at 262K context, or single-GPU TP=1/EP=1 (~19.5 GB weights). Library: sglang.
+- Release/source: HF repo created Nov 30 2026; announcement post Dec 3 2026.
+
+### Moodils
+
+**DR Tulu 2 / DR-Tulu2-4B (Ai2)**
+- Post: https://x.com/i/status/2128324092218552679 (@TeksEdge, Dec 2 2026, 9:03pm CT; mentions @allen_ai). Photo: https://x.com/TeksEdge/status/2128324092218552679/photo/1
+- Hugging Face: https://huggingface.co/allenai/DR-Tulu2-4B (ungated; created Nov 30 2026; last updated Dec 1 2026). Collection: https://huggingface.co/collections/allenai/dr-tulu2. Base: https://huggingface.co/Qwen/Qwen3.5-4B
+- Code: https://github.com/allenai/dr-tulu2 (Apache-2.0; created Nov 22 2026, 8:22pm CT; ~72 stars)
+- Official blog (Dec 1 2026): https://allenai.org/blog/dr-tulu2
+- Paper: https://allenai.org/papers/dr-tulu2 · https://arxiv.org/abs/2612.02821
+- Training datasets: https://huggingface.co/datasets/allenai/dr-tulu2-web · https://huggingface.co/datasets/allenai/dr-tulu2-science · https://huggingface.co/datasets/allenai/dr-tulu2-finance
+- Community GGUF: https://huggingface.co/bartowski/allenai_DR-Tulu2-4B-GGUF (Apache-2.0; created Dec 1 2026, 2:25pm CT). Card lists Q4_K_M at 2.74 GB and Q8_0 at 4.48 GB.
+- What: a fully open dense 4B deep-research agent. Reinforcement learning was applied directly to Qwen3.5-4B, with no SFT and no teacher-model distillation. Trained in simulated search environments (DR-Anything) sequentially on General Web (400 steps), Science (200), and Finance (100). At inference it uses search and web-terminal tools over multiple turns to produce a short answer or long-form report. Trained with a 128K-token context and up to 150 tool calls per rollout. Ai2 reports an average of 49.3 across 10 research benchmarks (Qwen3.5-4B 30.8; Qwen3.5-397B 50.2; Tongyi-DR with summarizer 39.6).
+- License: Apache-2.0 (model and repo). The model card also points to Ai2's Responsible Use Guidelines: https://allenai.org/responsible-use
+- Size/hardware: 4B parameters (HF safetensors parameter count 4,539,265,536). Official BF16 weights are two shards totaling 9,078,627,480 bytes (~9.08 GB / 9.1 GB as stated in the bookmarked post). Official card recommendation for one BF16 session at the paper's 128K context: one BF16-capable GPU with 24 GB VRAM, 32 GB system RAM, and 10 GB free disk for the model files. The bookmarked post states that Q4 can run on an 8GB RTX-5060.
+- Release/source: official blog dated December 1 2026; HF model created Nov 30 2026; code repo created Nov 22 2026, 8:22pm CT.
