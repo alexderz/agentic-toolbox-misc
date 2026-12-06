@@ -74,3 +74,36 @@ Times below are America/Chicago (CST, UTC-6).
 - What: an English-language list of the same 20 open-source repos previously filed from @double_burger_2 in the Afternoon run section of [iris/2026-12-04-steady-alex-bookmarks.md](2026-12-04-steady-alex-bookmarks.md) ([PR #64](https://github.com/alexderz/agentic-toolbox-misc/pull/64)). The 20 t.co links expand to the same GitHub repos, in the same order and the same five groups (game-dev skills and workbenches 1–6, engine and modeling MCPs 7–10, engines, physics, and frameworks 11–14, 3D assets, effects, and music 15–18, automated playtesting and modding 19–20). No repos differ.
 - Item 18's t.co expands to https://github.com/ACE-Step/ACE-Step-1.5, which returns HTTP 301 to https://github.com/ACE-Music/ACE-Step-1.5, the URL already recorded in that earlier note. GitHub serves both paths as the same repository (`ACE-Music/ACE-Step-1.5`, MIT, 15,556 stars at this filing).
 - Release/source: post Dec 5 2026, 12:58am CT. The earlier list post is https://x.com/double_burger_2/status/2128762823241277481 (Dec 4 2026, 2:06am CT).
+
+## Afternoon run (~3:45pm CT)
+
+New folder seen: "For Workbench" (1 item). 3 new bookmarks, 0 memes. Times America/Chicago (CST).
+
+### For Workbench
+
+**Forge v0.1.0 (Rust compiler backend and Cargo wrapper, @zeroxtlt)**
+- Post: https://x.com/zeroxtlt/status/2129259504483119604 (video: https://x.com/zeroxtlt/status/2129259504483119604/video/1)
+- What: "drop-in Cargo replacement & Rust compiler backend written 100% in Rust with 0 MB of LLVM." Post claims: 42x faster builds across git worktrees (shared cache), 3.1x less CPU on cold builds, 20-52% smaller binaries, 18+ cross-compile targets built in (no Docker/GCC), compiled rustc itself (72 s, 89 MB vs 232 MB). Post says "still early."
+- Repo: https://github.com/0xtlt/forge (description: Rust-only codegen backend, LLVM replacement, written in Rust, aarch64-apple-darwin first). Site: https://forge.prismsdk.dev/
+- License: Apache-2.0 (repo files LICENSE-APACHE and LICENSE-MIT; post says MIT / Apache-2.0). Stars 253. Created Nov 14 2026, 11:57am CT.
+- Releases: v0.1.0 Dec 5 2026, 6:36am CT; latest v0.1.5 Dec 6 2026, 10:52am CT (https://github.com/0xtlt/forge/releases). Nightly channel also published.
+- Platforms per README: prebuilt for macOS Apple Silicon and Linux (glibc) x86-64 and arm64; bundles Rust 1.100.1 stable and nightly-2026-11-13 backends.
+
+### tech updates
+
+**Project Maya v1.2.4 (Qwen4-35B-A3B engine maya-qwen4moe, @PeasantSmith)**
+- Post: https://x.com/PeasantSmith/status/2129650173135429742 (post covers v1.2.4; the Qwen4-35B-A3B engine first shipped in v1.2.0).
+- What: Project Maya local-inference app/engine; maya-qwen4moe runs Qwen4-35B-A3B with all 23 Unsloth GGUF quants (UD-IQ1_S 21.3 GB up to BF16), 256K context suggested, SSD/RAM/CPU offload, own attention kernels, 8-bit KV cache on GPU, MTP and n-gram drafting, vision, tool calls, thinking levels, quality-checked against llama.cpp. NVIDIA (from V100), AMD Radeon (Linux), Intel GPUs per post, and CPU; Linux and Windows. GPU paths labeled preview in v1.2.0 notes.
+- v1.2.4 release notes: RTX 30-series kernels by @alesha-pro (PR #1579): on one RTX 3090 (UD-IQ4_XS, 8-bit KV, vs v1.2.2) prompt reading 2.0x (2,000-token) / 2.3x (8,000-token) faster, decode 1.6x faster (2.2x with drafting); V100 32 GB prompt reading 3% faster than v1.2.3.
+- Release: https://github.com/mw00/project-maya/releases/tag/v1.2.4 (Dec 6 2026, 12:41pm CT); v1.2.0 https://github.com/mw00/project-maya/releases/tag/v1.2.0 (Dec 5 2026, 8:28am CT).
+- Repo: https://github.com/mw00/project-maya, MIT, 3,764 stars, created Oct 6 2026. Setup: `./maya.sh --setup --model qwen4`.
+- Hugging Face: https://huggingface.co/peasantsmith/Qwen4-35B-A3B-Maya-GGUF (drafter, n-gram table, vision projector); base quants https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF
+
+### Keep an eye on this
+
+**MFlashKV (MiniMax NVMe I/O engine for SSD KV cache, @RyanLeeMiniMax)**
+- Post: https://x.com/RyanLeeMiniMax/status/2129608621751505135 (quotes https://x.com/RyanLeeMiniMax/status/2128500515973783558).
+- What: open-source engine letting accelerator kernels read/write 4 KiB blocks on an NVMe SSD, for offloading LLM KV cache from HBM to SSD. Post figures: estimated cost per GB HBM $220, DRAM $10-34, SSD $1.25; in a 768-session MiniMax-M4 replay, SSD-backed KV matched all-HBM at 14.2 ms median per output token.
+- Repo: https://github.com/MiniMax-AI/MFlashKV. License MIT. 207 stars. Created Dec 4 2026, 11:13pm CT. No GitHub releases. Paper PDF: https://github.com/MiniMax-AI/MFlashKV/blob/main/docs/MFlashKV-MiniMax.pdf
+- Requirements per README: C++17; CUDA initiator needs Linux x86-64, Hopper (SM90+) or newer GPU, RoCEv2 NIC supported by DOCA GPUNetIO, DOCA 3.4, CUDA Toolkit; Ascend initiator needs Linux AArch64, Ascend 950 AIV, CANN; SSD host runs the `mflashkv_target.ko` kernel module (takes exclusive control of the selected NVMe controller).
+- Related: MiniMax-M4 (open-weight MoE, 2.74T total / 66B active, 1M context, uses MFlashKV SSD offloading): https://github.com/MiniMax-M4/MiniMax-M4 ; technical report https://cdn.jsdelivr.net/gh/MiniMax-AI/MiniMax-M4@main/docs/MiniMax_M4_Technical_Report.pdf
