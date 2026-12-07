@@ -107,3 +107,65 @@ New folder seen: "For Workbench" (1 item). 3 new bookmarks, 0 memes. Times Ameri
 - Repo: https://github.com/MiniMax-AI/MFlashKV. License MIT. 207 stars. Created Dec 4 2026, 11:13pm CT. No GitHub releases. Paper PDF: https://github.com/MiniMax-AI/MFlashKV/blob/main/docs/MFlashKV-MiniMax.pdf
 - Requirements per README: C++17; CUDA initiator needs Linux x86-64, Hopper (SM90+) or newer GPU, RoCEv2 NIC supported by DOCA GPUNetIO, DOCA 3.4, CUDA Toolkit; Ascend initiator needs Linux AArch64, Ascend 950 AIV, CANN; SSD host runs the `mflashkv_target.ko` kernel module (takes exclusive control of the selected NVMe controller).
 - Related: MiniMax-M4 (open-weight MoE, 2.74T total / 66B active, 1M context, uses MFlashKV SSD offloading): https://github.com/MiniMax-M4/MiniMax-M4 ; technical report https://cdn.jsdelivr.net/gh/MiniMax-AI/MiniMax-M4@main/docs/MiniMax_M4_Technical_Report.pdf
+
+## Evening run (~7:50pm CT)
+
+@Steady_Alex bookmarks: 10 new this run (folders: For Workbench 1, Moodils 4, Cool tech to try 2, Keep an eye on this 1, unfiled 2).
+
+### For Workbench
+
+**ohmyGO (@ataturkoglubora)**
+- Post: https://x.com/ataturkoglubora/status/2129504273662964112 (Dec 6 2026, 9:12am CT)
+- What: toolkit for AI coding agents working in Go: strict golangci-lint, AST audit gates, real test gates, verified porting; post says zero dependencies and works with Claude Code, Codex, Cursor, Gemini CLI and others.
+- Repo: https://github.com/boracomet/ohmyGO (0 stars at fetch; license not shown on the fetched page).
+
+### Moodils
+
+**Cyber-Frost-35B W4A16 (Tech2wild community INT4 quant of Blackfrost AI's Cyber-Frost-35B)**
+- Post: https://x.com/Tech2Wild/status/2129662723692667039 (Dec 6 2026, 1:42pm CT)
+- What: INT4 (W4A16, experts) quantization with FP8 n-gram table of Blackfrost-AI/Cyber-Frost-35B (Qwen4-35B-A3B base, cyber-focused fine-tune), sized for 2x 24 GB GPUs. Post/card figures: 262 tok/s (400-token greedy answer incl. prefill, 2x RTX 3090, TP2 NVLink, vLLM qwen4 image, DFlash2 drafter), 262K context, 69-scenario agent tool-use eval quality 96.4 (ties stock Qwen4-35B-A3B W4A16 build).
+- Hugging Face: https://huggingface.co/Tech2wild/Cyber-Frost-35B-W4A16-FP8PLE (45.7 GB checkpoint; bundled Blackfrost reproduction/evidence folders Apache-2.0). Original BF16: Blackfrost-AI/Cyber-Frost-35B; official FP8 and NVFP4: Blackfrost-AI/Cyber-Frost-35B-FP8, Blackfrost-AI/Cyber-Frost-35B-NVFP4 (huggingface.co).
+
+**Qwengine-Ampere-Looped (@JoelDeTeves, fork of satellitedown/qwengine)**
+- Post: https://x.com/JoelDeTeves/status/2129698950525653127 (Dec 6 2026, 4:06pm CT); quotes https://x.com/JoelDeTeves/status/2129666740015759522 (testing a looped adapter slotted into his Qwengine fork).
+- What: Ampere-card inference engine variant for looped Qwen4-35B-A3B. Post: rewritten loop kernel, loops only on thinking tokens, wide T=16 speculative verify and 15-token PromptLookup. Figures in post: 632.3 tok/s on a math prompt, 573.6 / 490.2 tok/s decode on multi-turn coding, 1,051.8 tok/s verbatim code edit, 554.8 tok/s aggregate over 4 concurrent requests.
+- Upstream repo: https://github.com/satellitedown/qwengine (Apache-2.0, C++20/CUDA, Qwen4-35B-A3B NVFP4, README requires Blackwell sm_120a; created Dec 4 2026). The Ampere fork's own repo URL was not found.
+
+**llamAmpere v0.8.1 (@JakeKAllDay / JakeATX)**
+- Post: https://x.com/JakeKAllDay/status/2129654585216119290 (Dec 6 2026, 1:09pm CT)
+- What: llama.cpp fork tuned for Ampere (sm_86) GPUs. v0.8.1: Qwen4-35B-A3B speed, DFlash 2 auto-default drafting, automatic GPU KV page cache sizing, 8/10/12 GB small-card memory-fit and streaming overhaul. Post figures: 320+ tok/s with 5,000 prefill at 100k depth on one RTX 3090, 400k on-card context with paged attention to 1M, 340+ tok/s at p=4 / 50k depth, 3x base llama.cpp, 20% lower KLD than Unsloth 4 XS at slightly smaller size; supports jasontitus's looped 35B-A3B.
+- Repo: https://github.com/JakeATX/llamAmpere ; release https://github.com/JakeATX/llamAmpere/releases/tag/v0.8.1 (published Dec 6 2026, 1:11pm CT; v0.8.1.1 also listed). License not shown on the fetched page.
+
+**Chinook v0.2.0 (@danexpo)**
+- Post: https://x.com/danexpo/status/2129649945871618244 (Dec 6 2026, 12:51pm CT)
+- What: CUDA + ROCm HIP speculative GGUF engine for NVIDIA Tesla V100 and AMD RX 6900 XT. Post figures vs llama.cpp (greedy-exact): Qwen4-35B 381 t/s (5.6x), Gemma 4 26B 243 t/s (3.1x), Qwen3.8-27B + DFlash2 145 t/s (5.5x), new Inkling-2 + DSpark and native NVFP4 99 t/s (594B also), plus Qwen3.6-MoE, GLM-4-MoE, Ling-3.2.
+- Repo: https://github.com/danexpo/chinook (0 stars at fetch; license not shown; a v0.2.0 release page was not located in search).
+
+### Cool tech to try
+
+**Sous Chef (Hermes video-editing plugin, via @HermesWatcher)**
+- Post: https://x.com/HermesWatcher/status/2129637078422221126 (Dec 6 2026, 12:00pm CT; video)
+- What: free local video editor where the Hermes agent does the edit: transcript-based rough cuts, text-based editing, voiceover with noise cleanup, zooms, animated titles/lower thirds/callouts, B-roll from a description, burned-in captions, 9:16 export, title/description/thumbnail options, loudness leveling, MP4 export. Adds nine MCP editing tools, a skill and an editor page to Hermes. Runs on the user's computer; Windows is the main tested platform, macOS/Linux less tested; status v1.
+- Repo: https://github.com/tonbistudio/sous-chef ; site https://www.souschefcooks.com/ ; Hermes marketplace https://hermes-agent.nousresearch.com/marketplace/sous-chef ; install per README: `hermes plugins install sous-chef`, `hermes plugins enable sous-chef`. License not shown on the fetched page.
+
+**Ming-Image-0.2-Design-Layer (inclusionAI / Ant Ling, tested by @superalesha)**
+- Post: https://x.com/superalesha/status/2129585487002124608 (Dec 6 2026, 8:35am CT; video)
+- What: 6B DiT open-weight model (MIT per post) that outputs editable RGBA layers/PSDs: general design decomposition, 2D character-rigging decomposition, bbox-guided extraction. Weights 60.7 GiB BF16; HF card recommends 512/1024 resolution, 12 steps, CFG 2.0, BF16, 80 GiB GPU. Poster ran a ~21.6 GB int8_bf16mix quant in ComfyUI 0.47.0 on one RTX 3090 (24 GB) at 12 steps: 12-layer character sheet ~205 s, 7-layer soda ad 109 s, 6-plane bridge 102 s, bbox extraction 68 s; notes TextEncodeMingImageEdit expects key "images.image_1".
+- Hugging Face: https://huggingface.co/inclusionAI/Ming-Image-0.2-Design-Layer ; code: https://github.com/inclusionAI/Ming-Image (infer.py --task layer-decompose); demo Space https://huggingface.co/spaces/inclusionAI/Ming-Image-0.2-Design-Layer
+
+### Keep an eye on this
+
+**Qwen4-35B-A3B on Android via BigMoeOnEdge (@TeksEdge)**
+- Post: https://x.com/TeksEdge/status/2129728847792791960 (Dec 6 2026, 6:05pm CT)
+- What: BigMoeOnEdge (Helldez) streams MoE experts from flash storage and uses the Qualcomm Hexagon NPU for prompt processing. Post figures: Samsung Galaxy S25 Ultra (Snapdragon 8 Elite, 12 GB RAM, Q4_0, 8K ctx, 3.4 GB expert cache): 5.8 t/s gen, 57 t/s prefill; Honor MagicPad 3 Pro (Snapdragon 8 Elite Gen 5, 16 GB, mixed 4/8-bit, 16K ctx, 3.9 GB cache, external cooling): 9.5-11.1 t/s gen, 62 t/s prefill. Post notes Qwen4 is ~56B parameters including 20.5B n-gram embedding parameters, read per-row from storage.
+- Repo: https://github.com/Helldez/BigMoeOnEdge ; Qwen4 support from v0.52.0 (Dec 4 2026, 2:50am CT), latest listed v0.53.0 (https://github.com/Helldez/BigMoeOnEdge/releases); catalog Qwen4 build is ggml-org Q4_K_M, 36.0 GB.
+
+### Unfiled
+
+**Cua Driver as local MCP server for Antigravity (@Ryeeebreadotto)**
+- Post: https://x.com/Ryeeebreadotto/status/2129227186318053677 (Dec 5 2026, 8:51am CT)
+- What: thread on adding Cua Driver (desktop-app computer-use driver) to Google Antigravity as a local MCP server; post says the CLI, desktop app and IDE share one config, walkthrough uses Gemini 4 Argon (Cua docs: Google AI Ultra for that model in Antigravity), macOS needs Accessibility and Screen Recording; cites cua-driver v0.73.0 vs Codex computer use (v0.173.0) comparison: both 3/3, Codex 2 min / 33 calls, Cua ~5 min / 77 calls.
+- Links: Google AI Studio guide https://aistudio.google.com/learn/partner-cua-computer-use-gemini ; Cua docs https://cua.ai/docs/cua-driver/guides/gemini ; Antigravity permissions https://antigravity.google/docs/permissions.md ; setup command in guide: `agy mcp add cua-driver "$(command -v cua-driver)" mcp`.
+
+**Quote of @evanotero post on Gemini subscriptions in other harnesses (via @rohit3a)**
+- Post: https://x.com/rohit3a/status/2129454287902413037 (Dec 5 2026, 11:54pm CT) quoting https://x.com/evanotero/status/2129387587781673245 (text: "Hmmm what could this be", with a link to https://twitter.com/mweinbach/status/2129371034709266577). @rohit3a's text: Gemini subscriptions can now be used in other harnesses; OpenCode is on the list; asks about Hermes. Linked post content was not retrievable.
