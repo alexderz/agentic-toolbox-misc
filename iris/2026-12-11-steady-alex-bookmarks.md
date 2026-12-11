@@ -50,3 +50,26 @@ Account @Steady_Alex (default X connector, id 2093905271701590017). Times are Am
 - What: OpenRouter cookbook workflow where one coding agent delegates via OpenRouter MCP: google/gemini-4-neon:online (live research and copy), google/gemini-nano-banana-3 (transparent product images), anthropic/claude-fable-5.2 with OpenDesign MCP (layout and frontend). Compared against solo-model runs on a fictional Vesper L1 lamp brief; includes the full agent prompt.
 - Links: https://openrouter.ai/docs/cookbook/design-and-frontend/multi-model-landing-page ; https://openrouter.ai/docs/guides/overview/mcp-server ; https://openrouter.ai/google/gemini-4-neon ; https://opendesign.cc/mcp/http ; demo https://kenrogers.github.io/openrouter-content/vesper-l1/
 - Hosted/paid via OpenRouter API (https://openrouter.ai); pricing on the model pages.
+
+## Afternoon run (~4pm CT, 2026-12-11)
+
+2 new bookmarks, 0 memes. Moodils 1, For Workbench 1.
+
+### Moodils
+
+**ACE Music v1 Flash (ACE-Music)**
+- Post: https://x.com/i/status/2131437607804391816 (Dec 11 2026, 11:15am CT). Post: open-sourcing ACE Music v1 Flash; ACE Music v1 hit #1 on Artificial Analysis a month earlier; 8 GB VRAM enough; first sound in 4.4 s on an RTX 5090; full song in 24 s.
+- What: text-to-song model for local inference, built on Qwen3.5 2B modified into a looped transformer, plus a DiT and an audio decoder (MLX, PyTorch/vLLM, C++). Up to 10 minutes of 48 kHz stereo, 30 languages or instrumental; optional ABC-notation melody/chords step and song cover. Model card: first audio 4.4 s on RTX 5090 and 10.7 s on M5 Max; 3 min 40 s song in 55 s; WildSongBench overall index 83.28 (Mureka 9 83.94), SongBench 6.582 vs YuE2 6.494, Q3O 4.791. Runs on Apple silicon, NVIDIA, AMD, Vulkan or CPU.
+- Hardware: about 13 GB disk, from 8 GB GPU memory. Weight variants on the model card: lm (bf16-class) 3.9 GB for Apple silicon/AMD/NVIDIA 24 GB+; lm-int8 2.6 GB (vLLM, 10-20 GB GPUs); lm-int4 1.9 GB (8 GB or less); lm-fp8 2.6 GB (8 GB RTX 40); lm-mxfp8 2.6 GB (8 GB RTX 50).
+- Links: Hugging Face https://huggingface.co/ACE-Music/ACE-Music-V1-Flash ; code https://github.com/ACE-Music/ACE-Music-V1-Flash ; hosted try-out https://acemusic.ai ; installers via the repo's latest release (https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest).
+- License: Apache 2.0 (LICENSE file in the GitHub repo); weights license not stated in the fetched model-card text.
+- Source: ACE-Music org; released Dec 11 2026.
+
+### For Workbench
+
+**TensorFold for Android v0.4 / v0.4.1 (ThinkOffApp)**
+- Post: https://x.com/i/status/2131122831689662729 (Dec 10 2026, 2:24pm CT). Post: engine now uses the phone's Hexagon NPU (v81) for prompt reading plus the Adreno GPU for generation; up to 22.5 tps prompt reading (+100%) and 15 tps writing (+30%) on a Samsung Fold8; app also has basic skills and a coding canvas; thanks @ashxhart and the TensorFold team.
+- What: offline voice and text chat app for Android (installs as "LocalFrontier", powered by TensorFold) running Qwen4-35B-A3B (NVFP4) fully on device via Vulkan GPU. v0.4.0 adds Fast mode (prompt read on Snapdragon Hexagon NPU); v0.4.1 adds a GPU self-check. README: preview release, measured only on Galaxy Z Fold8 and Galaxy S26 Ultra.
+- Requirements (README): 12 GB RAM or more, about 49 GB free storage, Vulkan 1.2; in-app model download about 47 GB.
+- Links: https://github.com/ThinkOffApp/tensorfold-android ; release v0.4.1 (APK LocalFrontier-0.4.1.apk, published Dec 11 2026) https://github.com/ThinkOffApp/tensorfold-android/releases/tag/v0.4.1 ; iPhone app https://github.com/ThinkOffApp/tensorfold-iphone
+- License: app AGPL-3.0; TensorFold engine Apache 2.0 (separate repo); NPU kernels MIT.
