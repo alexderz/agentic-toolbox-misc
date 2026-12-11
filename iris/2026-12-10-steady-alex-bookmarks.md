@@ -92,3 +92,45 @@ Account @Steady_Alex (default X connector, id 2093905271701590017). Folders: Kee
 - Post: https://x.com/dyp2006dp/status/2130935905896788017 (Dec 10 2026, 2:01am CT)
 - What: Cairn v2 (CyberRadix), by independent researcher @le1xia0, scored 95.86 on Tencent TsecBench v2 (online competition winning score 80.18), using fewer tokens than runners-up. Cairn is an open-source AI pentest framework using a shared-graph (blackboard) state-space search; per author, it fully solved Tencent's 2nd AI Penetration Testing Challenge. Substack post (Dec 9 2026) "From Cairn to ARTEX: I Built the Paradigm - Now Here's How We Stop It" proposes two defense layers: Inline Deception Defense and Proactive Adaptive Defense.
 - Links: https://le1xia0.substack.com/p/from-cairn-to-artex-i-built-the-paradigmnow ; https://tsecbench.zc.tencent.com/en/
+
+## Midnight run (~11:45pm CT, 2026-12-10)
+
+6 new bookmarks, 0 memes. Moodils 2, For Workbench 4. Times America/Chicago (CST).
+
+### Moodils
+
+**Forge-cyber-1 preview (Fireworks AI; post by @lqiao)**
+- Post: https://x.com/lqiao/status/2131174998178177093 (Dec 10 2026, 5:51pm CT)
+- What: vulnerability-repair model Fireworks post-trained from DeepSeek V4.1 Flash with reinforcement learning (OpenCode harness, isolated sandbox, hidden exploit and functionality tests as reward). Fireworks-reported CWE-bench v2 public set (100 tasks) pass@1: 70.1% vs 58.25% for the base model in their evaluation; Claude Opus 5.5 67.3%, Gemini 4 Hydrogen 69.5%, Gemini 4 Carbon 70.5% (official cwe-bench.com scores). Estimated cost about 1/25th of Claude Opus 5.5 per attempt (base model public-set cost $0.04 per attempt scaled by token use). Fireworks states no abliteration and refusal rate on harmful requests unchanged.
+- Availability: weights not public; private preview for customers passing a verification program, per the Fireworks post.
+- Links: Fireworks post https://fireworks.ai/research/hardening-our-codebase-with-forge-cyber-1-a-specialized-model-for-vulnerability-repair ; base model https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash ; benchmark https://cwe-bench.com
+- Published: Fireworks AI, Dec 10 2026.
+
+**Qwen4-35B-A3B and other models, magnet list (@RyanLeeMiniMax)**
+- Post: https://x.com/RyanLeeMiniMax/status/2131217573538922671 (Dec 10 2026, 8:40pm CT)
+- What: post of torrent magnet links (no other text) for: Qwen4-35B-A3B; Qwen4-35B-A3B FP8; Qwen4-35B-A3B UD-Q4_K_XL (Unsloth GGUF); Qwen4-35B-A3B oQ4e-MTP (MLX); Qwen4-35B-A3B IQ8R-RTN (StillDeadcode); MiniMax H3 Turbo (LightX2V LoRA); MiniMax H3 FL2VA (ComfyUI quant pack); MiniMax M3.1 Flash (infosave CMF quant pack); Inkling 2 Mini; DeepSeek V4.1 Flash; GLM-5.3-Flash.
+- Official pages: Qwen4-35B-A3B https://huggingface.co/Qwen/Qwen4-35B-A3B (Apache 2.0; 35B total / 3B active MoE; also filed in the Dec 10 afternoon run above) ; DeepSeek V4.1 Flash https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash. Magnet hashes are in the post.
+
+### For Workbench
+
+**Breaking HDCP 2.x, Part 1: Keys in the Firmware (Xusheng Li, Binary Ninja; post by @CrackmesOne)**
+- Post: https://x.com/CrackmesOne/status/2131150244205547539 (Dec 10 2026, 4:13pm CT)
+- What: blog post published Dec 10 2026. Author found HDCP 2.x receiver certificates and private keys in public monitor firmware updates: 12 receiver identities and private keys across 303 models from 31 monitor brands; confirmed retail Pixio and Samsung monitors use leaked identities in an HDCP handshake; recovered LC128 via a OnePlus 7 Pro and its TEE application; built a receiver on an AMD/Xilinx ZCU104 board that decrypted protected HDMI video.
+- Link: https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html
+
+**Proof Finder (Nous Research Hermes plugin; post by @NousResearch)**
+- Post: https://x.com/NousResearch/status/2131143940719903039 (Dec 10 2026, 3:48pm CT)
+- What: Hermes Agent plugin for autonomous Lean 4 theorem proving, counterexample disproof, multi-kernel verification and paper authoring (warm Lean LSP, SQLite proof ledger, multi-round Kanban campaigns, Desktop UI). Release includes the first ten papers, Lean 4 proofs and reproducible pipelines; proofs were submitted to the Palomar registry (Lean FRO / CMU ICARM) and papers published to Hexagon. Post highlights: deterministic sub-exponential integer factoring under GRH; an unconditional barrier for a family of fast-attention reductions; open conjectures in graph theory, coding theory, automata and geometry; a Gaia DR4 pipeline for dormant compact-object binary candidates.
+- Requirements: Hermes Agent with Desktop/Gateway; elan (Lean 4 + lake); ripgrep; bubblewrap on Linux/WSL; optional python3 (sympy, numpy, mpmath, z3-solver), tectonic, poppler-utils. Linux, macOS, Windows via WSL. Install: `hermes plugins install https://github.com/NousResearch/proof-finder`
+- Links: plugin https://github.com/NousResearch/proof-finder (MIT) ; papers and proofs https://github.com/NousResearch/math-and-science ; Hermes docs https://hermes-agent.nousresearch.com/docs
+
+**Claude skill kit for animation videos (@finnardley)**
+- Post: https://x.com/finnardley/status/2131019245681050075 (Dec 10 2026, 7:32am CT)
+- What: post promoting a free Claude skill said to replace an animation team, with a demo video made with $0 in AI generations; the download page unlocks the file after following @finnardley. Related posts on the page: a Claude + Blender 3D animation setup (/finn-x-blender-mcp skill).
+- Link: https://finnardley.com/kits . No code repo or license found.
+
+**Simbox (@anshpay)**
+- Post: https://x.com/anshpay/status/2131126582819582349 (Dec 10 2026, 2:39pm CT)
+- What: Linux orchestrator CLI for running unmodified ARM64 iOS, iPadOS, watchOS, tvOS and visionOS 27.2 simulators without a macOS VM, Mac-free SwiftUI/XCTest/React Native/Flutter builds, and macOS 26/27 KVM with instant wake. Built on x86sim, reims-vgpu and xtool. Python 3.12+; Linux x86_64 and ARM64. README demos on an AMD Ryzen 7 5800H laptop (Radeon Vega, /dev/udmabuf). Post claims 1.16s incremental rebuilds, 8.3s ARM64 XCTest, all 9 Xcode 27.2 SDKs in 3.1 GiB, 316 ms macOS wake.
+- License: simbox Non-Commercial Source-Available License (personal, educational, academic, non-commercial research use); distributes no Apple software.
+- Link: https://github.com/anshpay/simbox
