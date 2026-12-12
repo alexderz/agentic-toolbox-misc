@@ -59,3 +59,13 @@ Account @Steady_Alex (default X connector, id 2093905271701590017). Times are Am
 **Game-agent "rageprompt" prompt template (post author id 2832427459)**
 - Post: https://x.com/i/status/2131783153215766591
 - What: long prompt for coding-agent swarms (parallel game variants, 10,000 headless bots for bug finding, property tests from bugs, performance targets, game-feel vocabulary list). No links.
+
+## 2026-12-12 4pm run (appended)
+
+### Cool tech to try
+
+**Betelgeuse v0.10.0 (Betelgeuse-AI), local MoE inference engine**
+- Post: https://x.com/i/status/2131766026056372301 (by @TeksEdge)
+- What: llama.cpp/ggml-based fork for MoE inference on an RTX 3060 12GB with 16GB system RAM and NVMe. v0.10.0 (published Dec 10 2026) adds Qwen4-35B-A3B GGUF support (UD-IQ4_XS recommended; GSQ-RCO also runs), BasinKV 512K host-backed NVFP4 KV cache, a CLI (betelgeuse models|pull|run|serve|launch), DFlash2 speculative decoding. Release notes: Qwen4-35B-A3B UD-IQ4_XS ordinary 63.3 tok/s, batched coding up to 195.3 tok/s; prefill 2325 tok/s at 16K (legacy path), 2033 tok/s warm at 8K under 512K allocation; 512K capacity validated on RTX 3060 12GB, populated generation validated to 64K. Post figures: UD-IQ4_XS 63.34 / 104.70 (adaptive DFlash2) / 151.48 (peak coding) tok/s; GSQ-RCO IQ3_XXS 69.12 / 149.08 / 195.33 tok/s; ~75 tok/s average in agentic coding at 512K configured context. Post's test hardware: Core i5-12400, single-channel 16GB DDR4, CachyOS.
+- Links: repo https://github.com/Betelgeuse-AI/Betelgeuse ; release https://github.com/Betelgeuse-AI/Betelgeuse/releases/tag/v0.10.0 ; draft model Sagittarius-A (5-block DFlash2 draft, MXFP4 GGUF) https://huggingface.co/Betelgeuse-AI/sagittarius-a
+- License: MIT (LICENSE file, ggml authors copyright, inherited from the fork).
