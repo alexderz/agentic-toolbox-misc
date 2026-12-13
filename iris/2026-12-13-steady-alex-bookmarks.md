@@ -77,3 +77,28 @@ Account @Steady_Alex (default X connector, id 2093905271701590017). Times are Am
 - Links: repo https://github.com/HelixDB/helix-foundry ; hosted https://foundry.helix-db.com ; docs https://docs.helix-db.com/foundry ; enterprise https://www.helix-db.com/foundry/enterprise ; HelixDB docs https://docs.helix-db.com
 - License: Apache 2.0 (site, backend, three images, and HelixDB). Run locally: Docker Compose v2, ports 3000 and 8333, a few GB of images; AI from ANTHROPIC_API_KEY or OPENAI_API_KEY, or Ollama / LM Studio. Hosted: free sample company; Helix Cloud managed HelixDB plans from $5/month (HelixDB page, Dec 3 2026).
 - Release: HelixDB (Y Combinator-backed per its site); repo created Oct 7 2026; no tagged GitHub release; ~2.6k stars.
+
+## 4pm run (~3:50pm CT, 2026-12-13)
+
+2 new bookmarks, 0 memes. Moodils 1, Keep an eye on this 1. Both were the two newest bookmarks on the account. The Moodils item was also recorded outside iris/ in model-testing/iris-followups/2026-12-13-followup.md (direct intake, 2:00pm CT); it had not been filed in iris/.
+
+### Moodils
+
+**Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF (banyohavlusu23)**
+- Post: https://x.com/HuggingModels/status/2131980690451517713 (id 2131980690451517713; @HuggingModels; posted Dec 12 2026 11:13pm CT)
+- What: community 1-epoch BF16 LoRA fine-tune (r=32, alpha=32, lr 5e-5, cosine decay, effective batch 8, MoE routers frozen; targets attention, GatedDeltaNet and shared_expert, 220 tensors) of Qwen/Qwen4-35B-A3B on 400 curated coding and debugging trajectories from Fable 5 (max_seq 4096, response-only loss), merged FP32-accumulated into BF16 and exported to GGUF; loss 0.6559 to 0.4947 over 50 optimizer steps. Card says it was checked by live llama-server smoke testing only and has not been evaluated on public leaderboards. The GGUFs do not include the per-layer n-gram (engram / PLE) table, which is loaded separately with `--ple`: Q8_0 21.8 GB from banyohavlusu23/Qwen4-35B-A3B-PLE-Q8_0-GGUF, or IQ4_NL 11.5 GB from unsloth/Qwen4-35B-A3B-GGUF.
+- Links: Hugging Face https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF ; dataset https://huggingface.co/datasets/DSFFGFG456/fable-5-coding-and-debugging-traces (CC-BY-4.0) ; PLE Q8_0 https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-PLE-Q8_0-GGUF ; Unsloth base quants https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF ; base model https://huggingface.co/Qwen/Qwen4-35B-A3B
+- License: Apache 2.0 (HF card); ungated.
+- Size/hardware: GGUF Q8_0 39.55 GB, Q6_K 30.50 GB, Q4_K_M 22.00 GB, IQ4_XS 19.66 GB, Q3_K_M 17.41 GB, IQ2_XS 14.68 GB, IQ2_XXS 13.70 GB, plus the separate engram table; BF16 LoRA adapter_bf16.safetensors 76.7 MB. Q8_0, Q6_K, IQ2_XS and IQ2_XXS (added Dec 13 2026) were made by merging the adapter into Unsloth Qwen4-35B-A3B GGUF backbones. Needs a llama.cpp build with Qwen4 support and `--ple`; the card's example uses `-ot per_layer_token_embd=CPU` to keep the engram table in system RAM, context 65536.
+- Release: banyohavlusu23; HF repo created Dec 8 2026, last modified Dec 13 2026 5:57am CT; 6,195 downloads and 110 likes at check time.
+
+### Keep an eye on this
+
+**Semantic Gravity Fields (SGF), SemGrav Inc.**
+- Post: https://x.com/swarogan/status/2132071710950085093 (id 2132071710950085093; @swarogan; posted Dec 13 2026 5:14am CT)
+- What: training-free replacement for a transformer's KV cache on an unmodified model. SGF keeps a fixed-size field representing the whole history read, writes exact details to an "orbital memory" on disk, and recalls them into context when a later turn needs them. Paper results on Gemma 4 E2B (~2B effective parameters, trained to 128K tokens): resident state about 19 MB at every length from 4K to 4M tokens. 13-task RULER: SGF 87.1 at 128K vs full KV 72.5; past the trained context 83.0 at 256K, 84.6 at 512K, 86.3 at 1M, 80.7 at 2M, 82.4 at 4M, where a full KV cache would need 25.8 GB. Two 20,000-turn conversations (8.4M tokens on Gemma 4 E2B, 9.2M on a second model family) ran with flat memory, speed and hand-checked failure rate. In a four-year, 2M-token conversation with 424 questions, E2B answered 71% correctly with thinking on. SemGrav SDK page: models tested are Gemma 4 E2B, earlier versions on Llama 1B and 8B; SGF answers more slowly than standard memory on a data-center GPU; multi-user serving not built yet; status "Built. Being made production-ready."
+- Links: paper https://arxiv.org/abs/2612.17084 ; PDF https://arxiv.org/pdf/2612.17084 ; site https://semgrav.ai/ ; SDK https://semgrav.ai/sdk ; evidence https://semgrav.ai/evidence
+- License: proprietary. Terms on the SDK page: evaluation under NDA, then a license; patent pending (paper: "The method described here is patent pending"). No public code repository or model weights found.
+- Size/hardware: ~19 MB resident state per conversation on Gemma 4 E2B; orbital memory on disk median 7.3 MB at 4M (paper). Runs on server and laptop GPUs; phones in development (SDK page).
+- Release: Curtis Siemens, SemGrav Inc. (Lubbock, Texas); arXiv 2612.17084v1 submitted Dec 10 2026; 27 pages, 3 figures.
+
