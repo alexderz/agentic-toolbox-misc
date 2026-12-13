@@ -1,0 +1,79 @@
+# Steady_Alex bookmarks, 2026-12-13
+
+Account @Steady_Alex (default X connector, id 2093905271701590017). Times are America/Chicago (CST, UTC-6).
+
+## Noon run (~12:00pm CT, 2026-12-13)
+
+9 new bookmarks, 0 memes. Moodils 2, For Workbench 2, Cool tech to try 2, tech updates 2, Keep an eye on this 1. The X connector's get_posts_by_id returned a billing-scope error on this run; post text came from the bookmark JSON and web copies of the posts.
+
+### Moodils
+
+**Swift Qwen4-35B-A3B (UkisAI)**
+- Post: https://x.com/jovan_kis/status/2131473449088393430 (id 2131473449088393430)
+- What: reasoning-efficient post-trained derivative of Qwen4-35B-A3B (contextual on-policy distillation plus adaptive entropy-sparing; module-decoupled on-policy distillation for the hybrid-attention MoE). Card figures, base vs Swift, at xhigh reasoning effort: Terminal-Bench 2.1 70.11% to ~77.12% (median thinking tokens -54.2%, mean -48.2%); DeepSWE v1.1 52.21% to 53.39%; LiveCodeBench 65.03% to 72.16%; AIME 2026 94.00% to 95.33%; GPQA-Diamond 87.07% to 87.17%; MMLU-Pro 84.91% to 84.48%. The "2.5x faster" figure from the post is not stated in the model card text.
+- Links: Hugging Face https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B ; GGUF https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GGUF ; GSQ-RCO GGUF https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF ; FP8 https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-FP8 ; MLX 4-bit https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-MLX-4bit ; product page https://ukisai.com/products/swift ; eval logs https://github.com/UkisAI/Swift-Qwen4-35B-A3B-evals ; benchmark configs https://github.com/UkisAI/Benchmark_configs ; base model https://huggingface.co/Qwen/Qwen4-35B-A3B
+- License: Apache 2.0 (HF card; repo is marked gated on the card header, API shows not gated). Base model Apache 2.0.
+- Size/hardware: BF16 safetensors 33 shards, 105.1 GiB; GGUF Q8_0 55.9 GiB, Q4_K_M 33.6 GiB (GPQA-D 85.96% and 83.94%). Card serves BF16 with vLLM, context 262,144.
+- Release: UkisAI; HF repo created Dec 7 2026, last modified Dec 11 2026; base Qwen4-35B-A3B repo created Dec 3 2026.
+
+**Qwen4-35B-A3B GSQ-RCO GGUF quantization (ISTA-DASLab, Institute of Science and Technology Austria)**
+- Post: https://x.com/BaiZhongzh20198/status/2131231837435703613 (id 2131231837435703613; Chinese-language)
+- What: non-uniform mixed-precision GGUF quants of Qwen/Qwen4-35B-A3B made with GSQ (Gumbel-Softmax Quantization) and RCO (Riemannian Constrained Optimization). Builds: IQ2_S 2.75 bpw (11.88 GB on GPU), Q2_K_XL 3.00 (12.96 GB), IQ3_XXS 3.25 (14.03 GB), IQ3_S 3.50 (15.11 GB); base BF16 on GPU 69.06 GB. Card: IQ3_XXS and IQ3_S reach 100.2% and 98.4% of the base model's 5-benchmark task average (75.91: AIME25, GPQA-Diamond, LiveCodeBench v6, Terminal-Bench 2.1, DeepSWE 1.1). Token embedding (1.02 GB) stays in system RAM; n-gram table (BF16 40.96 GB or Q8_0 21.76 GB) is read from SSD. Vision projector mmproj 0.90 GB. Post's "4GB GPU minimum, 16GB recommended" and "DeepSeek Harness" agent claims are not in the model card.
+- Links: Hugging Face https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF ; GSQ code https://github.com/IST-DASLab/GSQ (Apache-2.0) ; RCO code https://github.com/IST-DASLab/RCO (Apache-2.0) ; papers https://arxiv.org/abs/2604.18556 (GSQ), https://arxiv.org/abs/2605.00649 (RCO) ; lab https://github.com/IST-DASLab
+- License: Apache 2.0.
+- Release: ISTA-DASLab; HF repo created Dec 5 2026, card updated Dec 8 2026; ~4.1M downloads, 2,023 likes at check time.
+
+### For Workbench
+
+**HyperFrames (HeyGen)**
+- Post: https://x.com/slash1sol/status/2131819796492939503 (id 2131819796492939503; posted Dec 12 2026 18:33 UTC / 12:33pm CT)
+- What: open-source framework and AI video editor: HTML, CSS, JavaScript and media rendered to deterministic MP4 (headless Chrome seek plus FFmpeg); CLI, agent skills for Claude Code, Codex, Cursor; free Studio desktop and browser app. Post's claim that OpenAI made the GPT-6.3 Astra launch video with it matches OpenAI's @dkundel write-up (Dec 11 2026): Codex thread with Python UI animation, Blender 3D, and HyperFrames components ("motion library"); first cut 30M tokens, 40M with research.
+- Links: repo https://github.com/heygen-com/hyperframes ; site https://hyperframes.studio ; docs https://hyperframes.heygen.com/introduction ; npm https://www.npmjs.com/package/hyperframes ; OpenAI post https://x.com/OpenAIDevs/status/2131537032006762719 ; dkundel article https://x.com/dkundel/article/2131522632688291959
+- License: Apache 2.0. Requires Node >= 22.19 and FFmpeg. Studio Pro $25/month optional (per third-party page jusnod.com, Nov 10 2026).
+- Release: HeyGen; repo created Mar 10 2026; latest release v0.10.41 (Dec 13 2026 12:33 UTC); ~101.7k GitHub stars at check time.
+
+**text-to-cad, implicits skill (earthtojake)**
+- Post: https://x.com/earthtojake/status/2131102148629061704 (id 2131102148629061704; Dec 10 2026 thread on implicit modelling)
+- What: agent plugin and local CAD toolchain (`cad` Python CLI): parts and assemblies as build123d Python (STEP, STL, 3MF, GLB, DXF), plus skills for PCB (KiCad), FEA (CalculiX), engineering drawings, 3D printing, robot simulation, SendCutSend. The `implicits` skill (invoked as /implicit) writes shapes as signed-distance fields in a `.gsl` file, drawn live in the viewer with parameter sliders and meshed to STL/3MF/GLB (no STEP). Thread demo: sandworm in 350 lines of code; created with the omega-core plugin by @bcourter (Omega Core GA announced Dec 8 2026: https://www.blakecourter.com/2026/12/08/omega-core.html).
+- Links: repo https://github.com/earthtojake/text-to-cad ; skill https://github.com/earthtojake/text-to-cad/blob/main/skills/implicits/SKILL.md ; site https://www.texttocad.dev ; docs https://www.texttocad.dev/docs ; PyPI https://pypi.org/project/cad/
+- License: MIT. Install: `curl -fsSL https://texttocad.dev/install.sh | sh` (installs uv, `cad`, plugins). Works with 24 listed agents including Claude Code, Codex, Cursor, Gemini CLI, Grok Build, Antigravity.
+- Release: earthtojake; repo created Apr 22 2026; latest v0.11.25 (Dec 10 2026); ~28.7k stars.
+
+### Cool tech to try
+
+**Gemini 4 Neon + Antigravity ADB phone tune-up prompt (post by @NullNekoAI)**
+- Post: https://x.com/NullNekoAI/status/2131350794863788525 (id 2131350794863788525; Dec 11 2026)
+- What: a two-phase copy-paste prompt run in an agent (Antigravity with Gemini 4 Neon, Claude Code, or Codex) over ADB (USB or Wireless Debugging), no root. Phase 1 read-only audit of 5 areas: memory/ZRAM, CPU/thermals, background battery whitelist, refresh rate/animation/ART compilation, storage/DNS. Phase 2 only approved changes, with a revert command before each edit, auto-rollback on connectivity loss, before/after benchmark. Excluded: core OS services, banking/payment apps, calls, SMS, thermal limits, logins. Outcome claims in the post (less overheating, longer battery, tens of GB freed) are the author's, with no measurements given. Earlier similar Japanese post: https://x.com/k_matsumaru/status/2129926348542247113 (Dec 7 2026; ZRAM 99.9% used on its device).
+- Related tool: Android AI Optimizer MCP server for Antigravity (open source, Audit, Snapshot, Human Approval, Execute, Benchmark pipeline): https://glama.ai/mcp/servers/HamzaShaikhAI/android-ai-optimizer
+- Gemini 4 Neon: Google model rolled out in Antigravity Nov 18 2026 to Google AI Pro/Ultra; https://antigravity.google/blog/gemini-4-neon-in-google-antigravity/ . Prompt itself: no license stated.
+
+**OCRia-nano-1.5 (LlamaIndex)**
+- Post: https://x.com/jerryjliu0/status/2131115393674784831 (id 2131115393674784831; quotes https://twitter.com/llama_index/status/2131068842017186024)
+- What: CPU document-parsing pipeline for LiteParse (detector-recognizer OCR, four recognizers: Latin, CJK, right-to-left, ~17 other scripts; LayoutNet table/layout model). 32M parameters, 55 MB (nano-1.0: 8.2M, 31 MB). ParseBench-2 score 63.1, OmniParseBench 78.3; ParseBench-2 text 74.77, tables 67.74 (PaddleOCR-VL-1.8 text 77.31, tables 80.79; Granite-Docling-v2-500M text 71.23, tables 67.89). Speed 26.4 pages/s on 16 vCPU / 32 GiB (Modal), $5.71 per 1M pages at 4 vCPU (12.28 pages/s). ONNX Runtime, also WebAssembly. Not standalone: runs through LiteParse; LiteParse 2.23+ required.
+- Links: Hugging Face https://huggingface.co/llamaindex/OCRia-nano ; blog https://www.llamaindex.ai/blog/introducing-ocria-nano-1-5 ; docs https://developers.llamaindex.ai/liteparse/guides/ocria-nano/ ; LiteParse https://github.com/run-llama/liteparse ; ParseBench https://github.com/run-llama/ParseBench ; tech report https://arxiv.org/abs/2611.38018 ; larger sibling https://huggingface.co/llamaindex/OCRia-1
+- License: OCRia-nano Model License (modified Open RAIL-M; free for research/evaluation/internal R&D; HF license field "other"). Install: `pip install -U liteparse`, `lit models pull ocria-nano`.
+- Release: LlamaIndex, announced Dec 10 2026 (blog by Logan Markewich); OCRia-nano-1.0 released ~Nov 3 2026.
+
+### tech updates
+
+**LangExtract (Google)**
+- Post: https://x.com/mdancho84/status/2131063664773877929 (id 2131063664773877929; thread with image)
+- What: Python library that extracts structured information from unstructured text with LLMs, using user instructions and examples, with source grounding and interactive visualization; supports Gemini, OpenAI, and local models via Ollama. Post's "just released" wording: the repo was created Jul 8 2025; latest release v1.7.2 (Nov 7 2026), v1.7.1 Oct 8 2026, v1.7.0 Sep 13 2026.
+- Links: repo https://github.com/google/langextract ; PyPI https://pypi.org/project/langextract/ ; live demo https://google-langextract.hf.space/
+- License: Apache 2.0. Cost: free library; hosted-model API usage billed by the chosen provider. ~39.7k stars.
+- Post's "$100K enterprise tools" comparison: not found in a primary source.
+
+**Qwen4-35B-A3B PLE precision test (@unbug)**
+- Post: https://x.com/unbug/status/2132095348621611519 (id 2132095348621611519; video only; related follow-up https://x.com/unbug/status/2132138035122962852 "UD Q8 + UD BF16 PLE", Dec 13 2026)
+- What: post says switching Qwen4-35B-A3B's PLE (n-gram embedding table) from Q8 to BF16 improves output quality without losing speed, versus enabling the "Loop" option. Post has no numbers in text. Context: the PLE table is 20B parameters (card of ISTA GSQ-RCO GGUF: BF16 40.96 GB, Q8_0 21.76 GB, read from SSD in llama.cpp). Loop = "Looped Qwen4 35B-A3B", a 22.8 MB add-on looping the 16 middle layers three times (author claim LiveCodeBench v6 48.3% to 66.7%): https://pasqualepillitteri.it/en/news/39787/looped-qwen4-35b-a3b-recurrent-depth-adapter
+- Links: base model https://huggingface.co/Qwen/Qwen4-35B-A3B (Apache 2.0, created Dec 3 2026) ; Unsloth guide https://unsloth.ai/docs/models/qwen4 ; example mixed-quant PLE GGUF https://huggingface.co/Jlfn/Qwen4-35B-A3B-Mixed-Quant-SSD-PLE-GGUF
+- Specific GGUF files used by the author: not found.
+
+### Keep an eye on this
+
+**Helix Foundry (HelixDB)**
+- Post: https://x.com/pauliusztin_/status/2131018601104592905 (id 2131018601104592905)
+- What: open-source "ontology" app: connects databases, SaaS tools and documents, an ontology agent drafts entity/relationship/rule types for review, loads into HelixDB as one graph with row/quote provenance, Explorer UI, and an Analyst that answers questions with cited sources; MCP access for agents. Connectors include PostgreSQL, MySQL, SQL Server, Oracle, SAP HANA, MongoDB, Snowflake, BigQuery, Redshift, Databricks, ClickHouse, S3, Stripe, PostHog, GitHub, Linear, Slack, Notion, Google Workspace, Salesforce, HubSpot, Atlassian, Microsoft 365 and files (README). Local install is single-user, no sign-in or roles (HelixDB page).
+- Links: repo https://github.com/HelixDB/helix-foundry ; hosted https://foundry.helix-db.com ; docs https://docs.helix-db.com/foundry ; enterprise https://www.helix-db.com/foundry/enterprise ; HelixDB docs https://docs.helix-db.com
+- License: Apache 2.0 (site, backend, three images, and HelixDB). Run locally: Docker Compose v2, ports 3000 and 8333, a few GB of images; AI from ANTHROPIC_API_KEY or OPENAI_API_KEY, or Ollama / LM Studio. Hosted: free sample company; Helix Cloud managed HelixDB plans from $5/month (HelixDB page, Dec 3 2026).
+- Release: HelixDB (Y Combinator-backed per its site); repo created Oct 7 2026; no tagged GitHub release; ~2.6k stars.
