@@ -102,3 +102,28 @@ Account @Steady_Alex (default X connector, id 2093905271701590017). Times are Am
 - Size/hardware: ~19 MB resident state per conversation on Gemma 4 E2B; orbital memory on disk median 7.3 MB at 4M (paper). Runs on server and laptop GPUs; phones in development (SDK page).
 - Release: Curtis Siemens, SemGrav Inc. (Lubbock, Texas); arXiv 2612.17084v1 submitted Dec 10 2026; 27 pages, 3 figures.
 
+
+## 8pm run (~7:50pm CT, 2026-12-13)
+
+2 new bookmarks, 0 memes. Moodils 1, tech updates 1.
+
+### Moodils
+
+**Basalt-Ampere (dunkman)**
+- Post: https://x.com/TeksEdge/status/2131849071715381598 (id 2131849071715381598; @TeksEdge; posted Dec 12 2026 2:30pm CT; video)
+- What: community standalone NVIDIA Ampere (sm_86: RTX 3090, RTX 3080, RTX A6000) fork of Basalt-Ada v0.7.2-ada.6, which is built on upstream Basalt (jesdga95/basalt, a local inference engine started as a Strata fork, originally for Blackwell). Local 3-tier engine (VRAM, system RAM, NVMe SSD) with an OpenAI- and Anthropic-compatible server. README: all 10 Basalt model families build on sm_86: Qwen3.8-Flash-Next, DeepSeek-V4.1-Flash, Qwen3.8-27B, Qwen4-35B-A3B, Qwen3.6-35B-A3B, Hy4-flash, Inkling 2 Mini, ERNIE-5.5-Flash, Gemma 4, GLM-5.3-Flash. Adds standalone sm_86 and native sm_89 CUDA kernels, hybrid k8v4 paged KV streaming, opt-in Looped-Qwen4-35B-A3B sidecar (`--loop`), memory trim, legacy pack backfill. Ampere limits (README): standard GGUF-converted packs and NVFP4 are supported on sm_86; packs relying on hardware FP8 tensor cores (hc_fp8, fp8_a8_gemm, prefill fp8, mxfp8) require Ada/Blackwell (sm_89+). Default branch `ampere-sm86`; `main` tracks Basalt-Ada.
+- Developer RTX 3090 (24 GB) benchmarks, Qwen4-35B-A3B, 65K context, dynamic vision on Basalt-Ampere: UD-IQ3_XXS, llama.cpp (MTP n2) vs Basalt-Ampere (DFlash 2): decode avg 151.5 vs 220.0 t/s (+45%); reasoning (think) decode 171.3 vs 369.1 t/s (2.15x); prefill 1K/23K 4,609/4,666 vs 5,726/6,112 t/s; 4-stream concurrent 291.9 t/s; vision 40/50 vs 42/50; VRAM 20.4 GB vs 21.9 GB. UD-Q3_K_XL: decode avg 153.8 vs 162.3 t/s (+6%); think 189.0 vs 253.8 t/s (+34%); 23.6 GB VRAM + 0.9 GB RAM. Peak coding throughput on UD-IQ3_XXS 301 t/s.
+- Links: repo https://github.com/dunkman/Basalt-Ampere ; release https://github.com/dunkman/Basalt-Ampere/releases/tag/v0.7.2-ampere.1 ; Basalt-Ada https://github.com/KurrynDev13/Basalt-Ada ; upstream Basalt https://github.com/jesdga95/basalt ; Basalt site https://basaltllm.com ; Qwen4-35B-A3B Basalt packs https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt ; base model https://huggingface.co/Qwen/Qwen4-35B-A3B
+- License: MIT (Basalt-Ampere, Basalt-Ada, upstream Basalt). Qwen4-35B-A3B-Basalt packs: Apache 2.0.
+- Size/hardware: release assets basalt-v0.7.2-ampere.1-linux-x64.tar.gz and basalt-v0.7.2-ampere.1-windows-x64.zip, plus SHA256SUMS.txt. Build requirements: Linux x86-64 (AVX2/AVX-512) or Windows 10/11 x64, NVIDIA Ampere or Ada GPU, CUDA 13, CMake 3.24+, Ninja, GCC 13+ or VS 2022+, Python 3.12+. Benchmark config used 21.9 GB VRAM on a 24 GB RTX 3090. Basalt .basalt packs for Qwen4-35B-A3B: NVFP4 34.4 GB, MXFP8 61.9 GB (the Ampere README says the benchmarks used Unsloth GGUF-converted packs).
+- Release: dunkman; repo created Dec 9 2026 5:41pm CT; first release v0.7.2-ampere.1 published Dec 11 2026 2:10pm CT; 30 GitHub stars at check time. Upstream Basalt latest v0.7.3 (Dec 10 2026 7:54pm CT).
+
+### tech updates
+
+**Strata with NVIDIA Qwen3.8-Flash NVFP4 and Unsloth BF16 PLE (@unbug)**
+- Post: https://x.com/unbug/status/2132171249849975293 (id 2132171249849975293; @unbug; posted Dec 13 2026 11:50am CT; video; quotes the author's earlier post https://x.com/unbug/status/2132095348621611519, filed in the noon run)
+- What: post says that in Strata, NVIDIA's Qwen3.8-Flash NVFP4 can use Unsloth's BF16 PLE (per-layer n-gram embedding table), and that quality and speed are balanced; the video shows the model's eyes following the mouse. No numbers in the post text. Earlier in the quoted thread, @unbug replied "UD Q8 + UD BF16 PLE" (https://x.com/unbug/status/2132138035122962852). Strata docs (docs/NVFP4.md): the NVFP4 checkpoints change only the routed experts, the conversion leaves out the 51.2e9-value PLE table, and the engine loads the table separately with `--ple-gguf`; setup offers NVIDIA's version as the pack Maximilian228/Qwen3.8-Flash-Next-NVIDIA-NVFP4-Strata, which ships `ple-fp8.gguf` (51.2 GB).
+- Links: Strata https://github.com/Niko1221/Strata ; NVFP4 docs https://github.com/Niko1221/Strata/blob/main/docs/NVFP4.md ; NVIDIA checkpoint https://huggingface.co/nvidia/Qwen3.8-Flash-Next-NVFP4 ; Strata NVIDIA NVFP4 pack https://huggingface.co/Maximilian228/Qwen3.8-Flash-Next-NVIDIA-NVFP4-Strata ; Unsloth GGUF repo with engram tables https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF (engram/Qwen3.8-Flash-Next-engram-BF16.gguf_file) ; Unsloth guide https://unsloth.ai/docs/models/qwen3.8-next ; base model https://huggingface.co/Qwen/Qwen3.8-Flash-Next
+- License: Strata MIT. nvidia/Qwen3.8-Flash-Next-NVFP4 and the Maximilian228 NVIDIA NVFP4 Strata pack: NVIDIA Open Model License. Unsloth Qwen3.8-Flash-Next GGUF and base model: Qwen Community License 1.0.
+- Size/hardware: Unsloth BF16 engram table 102.4 GB (Q8_0 54.4 GB, Q5_1 38.4 GB, IQ4_NL 28.8 GB), read from disk. Strata NVIDIA NVFP4 pack total about 128.8 GB including ple-fp8.gguf. nvidia/Qwen3.8-Flash-Next-NVFP4 weights about 132.7 GB. Strata NVFP4 needs an NVIDIA card (docs).
+- Release: Strata by Niko Veit (Niko1221); latest release v0.2.30 published Dec 12 2026 1:29pm CT. nvidia/Qwen3.8-Flash-Next-NVFP4 created Sep 1 2026 (CT), last modified Sep 5 2026.
