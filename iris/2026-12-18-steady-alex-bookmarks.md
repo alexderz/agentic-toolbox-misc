@@ -67,3 +67,64 @@ Account @Steady_Alex (default X connector, id 2093905271701590017). Times are Am
 - License: Apache-2.0 (repo and HF).
 - Size/hardware: prediction README model sizes: GLR vit_large ~1.6 GB TFLite, GLR edge_xxs ~33 MB, GMR vit_large ~1.9 GB, OpenXR Mapper ~2.7 MB. google/gnm-v4 HF repo 0.09 GB (gnm_head.npz 0.054 GB, gnm_openxr_head.npz 0.034 GB). Requires Python 3.12+; rendering uses Mitsuba; video examples need ffmpeg. CI on Linux, macOS and Windows.
 - Release: Google; announced on X Dec 17 2026 2:48pm CT. google/gnm-v4 created Dec 15 2026 9:45am CT; google/gnm-expression-mapper-v4 created Dec 16 2026 5:01am CT. Repo google/GNM created Mar 23 2026, 2,190 stars at check time.
+
+## 11:52pm run (~11:52pm CT, 2026-12-18)
+
+6 new bookmarks, 0 memes. tech updates 1, Moodils 4, For Workbench 1.
+
+### tech updates
+
+**Project Maya v1.2.30 (Peasant Smith / mw00)**
+- Post: https://x.com/PeasantSmith/status/2134147210929738135 (id 2134147210929738135; @PeasantSmith; posted Dec 18 2026 10:42pm CT). Post links release notes https://github.com/mw00/project-maya/releases/tag/v1.2.30
+- What: release of Project Maya, a local inference engine/server for several model families, NVIDIA, AMD Radeon and Intel Arc. Release notes describe it as a multi-engine release covering Mistral 5 Nano (NemoChonk-Nano-95B-A7B-Preview), Qwen4-35B-A3B, Inkling 2 and Hy4-Flash.
+  - Mistral 5 Nano: full 1M-token context with dynamic KV cache (`--kv auto`, new default): f16 KV up to 512K, converted in place to q8 past 524,288 tokens, saving 3–4+ GiB KV memory per GPU at 1M. KV cache streaming (`--kv-streaming auto` / `--kv-resident N`) for single-GPU setups. 3× V100 TP=3 Maya-L: decode 131.3 tok/s (+32.6% vs v1.2.29), 2K prompt 3,095 tok/s (+142.7%), 8K prompt 3,550 tok/s (+176.8%). Intel Arc multi-card Linux support; startup P2P verification with fallback; ROCm 7.2 / clang 21 build fix.
+  - Hy4-Flash: copy drafting with verify windows up to 16 tokens; +50–67% decode on repetitive and code-editing workloads, up to 126.5 tok/s on Mixed Halo+XTX, 23/23 bit-exact greedy parity.
+  - Qwen4-35B-A3B: faster NVIDIA FITQ prefill, live Monitor VRAM map and speculation telemetry, Intel multi-Arc setup.
+  - Inkling 2: EXL3 pack support on NVIDIA (Mini), drafter vocabulary shortlist, opt-in split tensor parallel (`IK2_SPLIT_TP=1`), Intel Arc SYCL fix.
+- Links: release https://github.com/mw00/project-maya/releases/tag/v1.2.30 ; repo https://github.com/mw00/project-maya ; all releases https://github.com/mw00/project-maya/releases
+- License: MIT (repo LICENSE).
+- Size/hardware: NVIDIA (incl. Tesla V100), AMD Radeon, Intel Arc.
+- Release: GitHub v1.2.30 published Dec 18 2026 6:21pm CT, marked Latest. Previous: v1.2.29 Dec 18 11:33am CT.
+
+### Moodils
+
+**OBLITERATUS NemoChonk-Nano-95B-A7B-OBLITERATED**
+- Post: https://x.com/LYSIOS/status/2133791233541886197 (id 2133791233541886197; @LYSIOS; posted Dec 17 2026 11:07pm CT). Post links the safetensors and GGUF repos.
+- What: abliterated (refusal-removed, no LoRA) derivative of mistralai/NemoChonk-Nano-95B-A7B-Preview (Mistral 5 Nano Preview; 95.2B total / 6.7B active; hybrid Mamba/Attention MoE), by Pliny (OBLITERATUS), built with OBLITERATUS. Card: JailbreakBench-50 compliance 4.0% → 92.0%; 90.26% compliance on an 842-prompt adversarial set. Paired vs stock: WMDP-Cyber maj@3 +5.50pp (70.00%), GPQA-Diamond 3-epoch mean +0.68pp, overall maj@3 +3.01pp (72.11%). Card recommends temperature 0.4, top_p 0.95, max_tokens ≥ 2048, empty system prompt.
+- Links: model https://huggingface.co/OBLITERATUS/NemoChonk-Nano-95B-A7B-OBLITERATED ; GGUF https://huggingface.co/OBLITERATUS/NemoChonk-Nano-95B-A7B-OBLITERATED-GGUF ; base https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview
+- License: Mistral 5 Ecosystem Open-Weight License (HF license "other", license_name mistral-5-ecosystem-open-weight-license).
+- Size/hardware: safetensors repo 63.33 GB (4 consolidated shards); GGUF repo 61.40 GB: MXFP4 GGUF in 2 shards (44.51 + 13.51 GB) and mmproj BF16 3.38 GB. Card: ~63 GB weights, runs on 1× H200 with the Mistral 5 NemoChonk vLLM build (`--tokenizer-mode mistral --config-format mistral --load-format mistral`); GGUF needs llama.cpp master with NemoChonk / Mistral 5 support.
+- Release: OBLITERATUS. Safetensors repo created Dec 17 2026 5:35pm CT; GGUF repo created Dec 17 2026 10:39pm CT; both last modified Dec 18 2026 5:06pm CT; not gated.
+
+**Unsloth GGUF of NemoChonk-Nano-95B-A7B-Preview**
+- Post: https://x.com/unbug/status/2134001453987725378 (id 2134001453987725378; @unbug; posted Dec 18 2026 1:02pm CT). Post text: "GGUF is out", links https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF
+- What: Unsloth GGUF builds of Mistral 5 Nano Preview (NemoChonk-Nano-95B-A7B-Preview; 95.2B total / 6.7B active; 1M context; text and image input). The card is the base model card.
+- Links: repo https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF ; base https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview ; Unsloth https://github.com/unslothai/unsloth
+- License: Mistral 5 Ecosystem Open-Weight License.
+- Size/hardware: repo total 126.77 GB. UD-Q4_K_XL 53.38 GB (49.52 + 3.86 GB, 2 shards); UD-Q8_K_XL 58.02 GB (49.96 + 8.06 GB, 2 shards); mmproj BF16 3.38 GB, mmproj F16 3.34 GB; MTP Q8_0 3.53 GB, MTP BF16 5.11 GB. Base card: 1× H100 or H200.
+- Release: Unsloth; HF repo created Dec 18 2026 5:27am CT, last modified Dec 18 2026 6:49am CT; not gated.
+
+**Nemotron-Labs Cascade-3-30B-A3B (NVIDIA)**
+- Post: https://x.com/_weiping/status/2134074016571027905 (id 2134074016571027905; @_weiping; posted Dec 18 2026 5:51pm CT). Post links https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B ; says training data and technical report are forthcoming.
+- What: open 30B MoE model (~3B active) for agentic coding. Card: 31,577,937,344 parameters; NemotronH (nemotron_h); 52 layers (23 Mamba, 23 MoE, 6 attention); 128 routed experts, 6 per token, plus 1 shared; vocab 131,072; config context 1,048,576. Post-trained from nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16, the same base as Nemotron-Cascade 2, with Cascade RL and multi-domain on-policy distillation (MOPD); trained on nearly 1M environments and tasks across SWE, terminal use, front-end coding, cybersecurity and 3D creation. Card scores include SWE Verified 75.7, SWE Multilingual 73.1, SWE Pro V1 59.4, Terminal Bench 2.1 85.3, NL2Repo 55.6, CyberGym 74.5, GPQA-Diamond 84.8. Supports mini-swe-agent, Claude Code, OpenCode, OpenHands.
+- Links: model https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B ; blog https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/ ; base https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16 ; previous generation https://huggingface.co/nvidia/Nemotron-Cascade-2-30B-A3B ; collections https://huggingface.co/collections/nvidia/nemotron-cascade and https://huggingface.co/collections/nvidia/nemotron-cascade-2 ; license https://openmdw.ai/license/1-1/
+- License: OpenMDW License Agreement, version 1.1 (OpenMDW-1.1).
+- Size/hardware: HF repo 63.18 GB (13 BF16 safetensors shards). Card quick start: vLLM ≥ 0.25.1, `--tensor-parallel-size 1`, bf16, `--max-model-len 1048576`. Test hardware: 1–8× H100, 1–8× H200, GB200.
+- Release: NVIDIA (Nemotron Labs), blog published December 18, 2026. HF repo created Dec 17 2026 11:31pm CT, last modified Dec 18 2026 6:12pm CT; not gated.
+
+**Project Maya v1.2.28 (Peasant Smith / mw00)**
+- Post: https://x.com/PeasantSmith/status/2133952427225227474 (id 2133952427225227474; @PeasantSmith; posted Dec 18 2026 9:48am CT). Post links https://github.com/mw00/project-maya/releases/tag/v1.2.28
+- What: release notes: speed-ups for Mistral 5 Nano (NemoChonk-Nano-95B-A7B-Preview) Maya-M (IQ3_S, KL 0.0197) and Maya-S (IQ2_M, KL 0.0444) across AMD, NVIDIA and Intel Arc; faster CPU/GPU IQ kernels; Maya-L (MXFP4) outputs stay bit-exact vs v1.2.27. Full 16-bit (f16) KV cache by default at every context length (q8 via `--kv q8`); f16 KV 2.81 GiB at 256K, 11.25 GiB at 1M. Monitor shows live MTP drafting acceptance. Other models and engines unchanged from v1.2.27. Examples: 3× V100 TP=3 Maya-M 149.3 tok/s MTP decode; Intel Arc B580 (12 GB + 64 GB RAM) Maya-M 27.3 tok/s.
+- Links: release https://github.com/mw00/project-maya/releases/tag/v1.2.28 ; repo https://github.com/mw00/project-maya
+- License: MIT.
+- Release: GitHub v1.2.28 published Dec 18 2026 9:03am CT.
+
+### For Workbench
+
+**OpenHack pentest harness open-sourced (OpenHack)**
+- Post: https://x.com/openhack/status/2133924673519800465 (id 2133924673519800465; @openhack; posted Dec 18 2026 7:57am CT), thread 1/n. Thread 4/ links https://github.com/openhackai/openhack ; 2/ links https://openhack.com/benchmarks
+- What: OpenHack, a local AI security scanner: source-code review plus, from v2.1.0, pentests of running web apps. README: pentests run in a Docker sandbox whose only exit is a proxy limited to in-scope hosts; each finding is validated separately and gets a proof of concept; pentest requests carry an `X-OpenHack-Engagement` header. Providers: OpenAI API key, Anthropic API key, Morph API key, custom OpenAI-compatible endpoint (e.g. OpenRouter, LiteLLM, vLLM, Ollama, LM Studio), or Codex / Claude Code subscription via the provider CLI. Dashboard at http://127.0.0.1:6969. Standalone builds for macOS (arm64, x64) and Linux (arm64, x64, glibc). Written in TypeScript and Python (Bun). README mentions a separate OpenHack Pro enterprise product.
+- Links: repo https://github.com/openhackai/OpenHack ; site https://openhack.com ; benchmarks https://openhack.com/benchmarks ; release v2.1.1 https://github.com/openhackai/OpenHack/releases/tag/v2.1.1 ; releases https://github.com/openhackai/OpenHack/releases
+- License: AGPL-3.0 (repo relicensed AGPL-3.0-only Nov 23 2026).
+- Size/hardware: macOS or Linux; Docker required for pentests, not for source scans.
+- Release: OpenHack. Repo created May 23 2026. v2.1.0 (adds pentests) published Dec 18 2026 7:53am CT; v2.1.1 published Dec 18 2026 5:43pm CT; 1,627 stars at check time.
