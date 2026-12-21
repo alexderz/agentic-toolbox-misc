@@ -33,3 +33,25 @@ Account @Steady_Alex (default X connector, id 2093905271701590017). Times are Am
 - Requirements: macOS or Linux; pentests need Docker, source scans do not.
 - Release: OpenHack. Latest release v2.1.1, Dec 18 2026 5:43pm CT; 2,826 stars at check time.
 - Prior filing: Dec 18 11:52pm run (PR #97) filed OpenHack v2.1.0/v2.1.1 from @openhack's post.
+
+## 7:56pm run (~7:56pm CT, 2026-12-20)
+
+1 new bookmark, 0 memes. Cool tech to try 1.
+
+### Cool tech to try
+
+**Qwen4-35B on the Galaxy Z Fold 8 Hexagon NPU with a custom pure-C engine (@redp314)**
+- Post: https://x.com/redp314/status/2134637189506236817 (id 2134637189506236817; @redp314, Paolo Rosson; posted Dec 20 2026 7:09am CT). Post: ran the pi coding agent against the author's own custom engine on the Samsung Galaxy Z Fold 8 NPU; qwen4-35b, ~20 tok/s, airplane mode, in flight; the engine is pure C on the Hexagon (no llama.cpp, no QNN). Includes a video.
+- Author replies in the thread:
+  - "Is this open source?" → "Not yet! Still working on some fine tuning!" (https://x.com/redp314/status/2134659874189705226 , Dec 20 8:39am CT)
+  - "are we getting a repo soon?" → "Still doing some optimization!" (https://x.com/redp314/status/2134657024529256917 , Dec 20 8:27am CT)
+  - Quant: "It's a custom quant around 2.5bpw" (https://x.com/redp314/status/2134642981978464764 , Dec 20 7:32am CT)
+  - On the 17.9GB n-gram table: "Trimmed and from flash. Holds pretty well!" (https://x.com/redp314/status/2134661718496432194 , Dec 20 8:46am CT)
+  - Setup: "Pi in termux" (https://x.com/redp314/status/2134695058519830978 , Dec 20 10:58am CT)
+  - Heat and battery: "It does get pretty toasty! Battery runs out much faster then normal" (https://x.com/redp314/status/2134656119037686007 , Dec 20 8:24am CT)
+  - Code quality: "I think it's comparable with opus 4.5 or 6." (https://x.com/redp314/status/2134650029789090224 , Dec 20 7:59am CT)
+- Engine: the post and replies give no engine name. No repo is linked in the post or thread. The author's website https://www.paolorosson.com links GitHub https://github.com/pangoleen ; that account's 14 public repos include no Hexagon or phone-engine repo at check time. Other public Hexagon NPU engines for Qwen4-35B-A3B exist from other authors, e.g. https://github.com/afsozer/hexagon-qwen4 (MIT, bare-metal C, Hexagon v79); none is linked by this post.
+- pi: AI agent toolkit and coding agent CLI, https://github.com/earendil-works/pi , MIT.
+- Model: Qwen4-35B-A3B, https://huggingface.co/Qwen/Qwen4-35B-A3B , Apache-2.0; HF safetensors total 56,823,261,843 parameters (113.65 GB BF16 files).
+- Hardware: Samsung Galaxy Z Fold 8 with Qualcomm Hexagon NPU. No RAM or storage figures given by the author.
+- Release: personal demo post by @redp314 (Paolo Rosson), Dec 20 2026. Engine not released at check time.
